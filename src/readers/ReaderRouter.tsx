@@ -1,0 +1,6 @@
+import { lazy,Suspense } from 'react';
+import type { ReaderProps } from '@/types/document';
+import { READER_LOADERS } from '@/constants/appModules';
+import LoadingScreen from '@/components/features/LoadingScreen';
+const READERS={pdf:lazy(READER_LOADERS.pdf),docx:lazy(READER_LOADERS.docx),pptx:lazy(READER_LOADERS.pptx),spreadsheet:lazy(READER_LOADERS.spreadsheet),epub:lazy(READER_LOADERS.epub),text:lazy(READER_LOADERS.text),image:lazy(READER_LOADERS.image),media:lazy(READER_LOADERS.media)};
+export default function ReaderRouter(props:ReaderProps){if(props.document.kind==='unsupported')return <div role="alert" className="surface p-8 m-5 max-w-2xl mx-auto"><h2 className="text-xl font-semibold">این قالب هنوز پشتیبانی نمی‌شود</h2><p className="text-muted-foreground mt-3 break-words">پسوند شناسایی‌شده: {props.document.extension.toUpperCase()||'نامشخص'} · MIME: {props.document.mime}. قالب‌های قدیمی DOC/PPT، RTF، SVG، OpenDocument و آرشیو در این نسخه پشتیبانی نمی‌شوند.</p><p className="caption mt-4">با دکمهٔ اشتراک‌گذاری یک نسخه را در برنامهٔ دیگری باز کنید یا به کتابخانه برگردید و فایل پشتیبانی‌شده انتخاب کنید.</p></div>;const Reader=READERS[props.document.kind];return <Suspense fallback={<LoadingScreen compact label="آماده‌سازی سندخوان" progress={100}/>}><Reader {...props}/></Suspense>;}

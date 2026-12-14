@@ -1,0 +1,1737 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 220 20% 97%;
+    --foreground: 228 15% 21%;
+    --card: 0 0% 100%;
+    --border: 220 15% 89%;
+    --primary: 215 78% 45%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 220 20% 95%;
+    --muted-foreground: 222 10% 43%;
+    --brand-soft: 214 100% 96%;
+    --destructive: 0 70% 45%;
+    --radius: 1rem;
+    --pdf: 350 73% 48%;
+    --word: 222 70% 49%;
+    --sheet: 163 72% 32%;
+    --slide: 26 85% 44%;
+    --book: 36 79% 35%;
+    --image: 196 70% 36%;
+    --text: 222 10% 43%;
+    --shadow: 222 25% 15%;
+  }
+
+  .dark {
+    --background: 225 18% 10%;
+    --foreground: 220 20% 94%;
+    --card: 225 16% 14%;
+    --border: 225 13% 25%;
+    --primary: 213 92% 70%;
+    --primary-foreground: 225 20% 10%;
+    --secondary: 225 15% 19%;
+    --muted-foreground: 220 12% 68%;
+    --brand-soft: 216 30% 19%;
+    --destructive: 0 80% 70%;
+    --pdf: 350 83% 70%;
+    --word: 222 80% 73%;
+    --sheet: 163 63% 60%;
+    --slide: 26 85% 67%;
+    --book: 36 79% 65%;
+    --image: 196 70% 67%;
+    --text: 222 10% 68%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    margin: 0;
+    font-family: 'Vazirmatn Variable', Tahoma, sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  button, a, input, select {
+    touch-action: manipulation;
+  }
+
+  button, a {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button {
+    transition: transform 150ms, opacity 150ms;
+  }
+
+  button:active {
+    transform: scale(.98);
+  }
+
+  button:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible {
+    outline: 2px solid hsl(var(--primary));
+    outline-offset: 4px;
+  }
+
+  input, select {
+    color: inherit;
+    background: hsl(var(--card));
+  }
+
+  h1, h2, h3 {
+    line-height: 1.5;
+    letter-spacing: 0;
+  }
+
+  ::selection {
+    background: hsl(var(--primary) / .2);
+  }
+}
+
+@layer components {
+  .surface {
+    @apply bg-card border rounded-2xl;
+    box-shadow: 0 2px 3px hsl(var(--shadow) / .025);
+  }
+
+  .icon-button {
+    @apply inline-flex items-center justify-center w-11 h-11 rounded-xl text-muted-foreground hover:bg-secondary hover:text-foreground;
+  }
+
+  .page-shell {
+    @apply max-w-[1240px] mx-auto px-5 sm:px-8 lg:px-12 pt-8 sm:pt-12 pb-28 lg:pb-12;
+  }
+
+  .section-heading {
+    @apply text-lg font-semibold;
+  }
+
+  .field {
+    @apply w-full min-h-11 rounded-xl border px-3 py-2 text-base;
+  }
+
+  .caption {
+    @apply text-sm text-muted-foreground;
+  }
+}
+
+.file-icon {
+  color: hsl(var(--text));
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 64px;
+  flex-shrink: 0;
+}
+
+.file-icon svg {
+  width: 46px;
+  height: 56px;
+  stroke-width: 1.35;
+}
+
+.file-icon span {
+  position: absolute;
+  bottom: 12px;
+  left: 0;
+  border-radius: 6px;
+  background: currentColor;
+  padding: 1px 6px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .02em;
+}
+
+.file-icon span b {
+  color: hsl(var(--card));
+}
+
+.file-icon[data-kind=pdf] { color: hsl(var(--pdf)); }
+.file-icon[data-kind=docx] { color: hsl(var(--word)); }
+.file-icon[data-kind=spreadsheet] { color: hsl(var(--sheet)); }
+.file-icon[data-kind=pptx] { color: hsl(var(--slide)); }
+.file-icon[data-kind=epub] { color: hsl(var(--book)); }
+.file-icon[data-kind=image] { color: hsl(var(--image)); }
+
+.format-tile:hover {
+  transform: translateY(-3px);
+}
+
+.format-tile {
+  transition: transform 180ms;
+}
+
+.reader-content {
+  min-height: 65vh;
+}
+
+.reader-content pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.reader-content table {
+  border-collapse: collapse;
+}
+
+.reader-content td,
+.reader-content th {
+  border: 1px solid hsl(var(--border));
+  padding: 8px 12px;
+}
+
+.reader-content img {
+  max-width: 100%;
+}
+
+.reading-prose {
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.reading-prose h1 {
+  font-size: 2em;
+  font-weight: 700;
+  margin: 24px 0 16px;
+}
+
+.reading-prose h2 {
+  font-size: 1.5em;
+  font-weight: 600;
+  margin: 24px 0 12px;
+}
+
+.reading-prose h3 {
+  font-size: 1.25em;
+  font-weight: 600;
+  margin: 20px 0 8px;
+}
+
+.reading-prose p {
+  margin: 16px 0;
+}
+
+.reading-prose ul {
+  list-style: disc;
+  padding-inline-start: 24px;
+}
+
+.reading-prose ol {
+  list-style: decimal;
+  padding-inline-start: 24px;
+}
+
+.reading-prose code {
+  background: hsl(var(--secondary));
+  padding: 2px 4px;
+  border-radius: 4px;
+}
+
+.reading-prose blockquote {
+  border-inline-start: 3px solid hsl(var(--primary));
+  padding-inline-start: 16px;
+  color: hsl(var(--muted-foreground));
+}
+
+.reading-prose a {
+  color: hsl(var(--primary));
+}
+
+.reading-prose mark {
+  background: hsl(45 100% 70%);
+  color: hsl(225 20% 15%);
+}
+
+.pdf-paper {
+  background: white;
+  color: black;
+  position: relative;
+  box-shadow: 0 4px 24px hsl(var(--shadow) / .12);
+}
+
+.textLayer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  line-height: 1;
+  opacity: 1;
+  transform-origin: 0 0;
+}
+
+.textLayer :is(span, br) {
+  color: transparent;
+  position: absolute;
+  white-space: pre;
+  cursor: text;
+  transform-origin: 0 0;
+}
+
+.textLayer span.markedContent {
+  top: 0;
+  height: 0;
+}
+
+.textLayer ::selection {
+  background: hsl(215 90% 60% / .35);
+}
+
+.textLayer mark {
+  background: hsl(45 100% 60% / .6);
+  color: transparent;
+}
+
+.docx-wrapper {
+  background: transparent !important;
+  padding: 16px !important;
+}
+
+.docx-wrapper > section.docx {
+  box-shadow: none !important;
+  max-width: 100%;
+}
+
+.sepia {
+  background: hsl(38 40% 91%);
+  color: hsl(30 30% 20%);
+}
+
+@media (max-width: 639px) {
+  .docx-wrapper > section.docx {
+    padding: 24px !important;
+  }
+
+  .page-shell {
+    padding-top: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+:root {
+  --safe-top: var(--safe-area-inset-top, env(safe-area-inset-top, 0px));
+  --safe-bottom: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
+}
+
+@layer components {
+  .primary-button {
+    @apply inline-flex items-center justify-center gap-2 min-h-12 px-5 py-3 rounded-xl bg-primary text-primary-foreground text-sm font-semibold hover:opacity-90;
+    box-shadow: 0 3px 8px hsl(var(--primary) / .15);
+  }
+
+  .secondary-button {
+    @apply inline-flex items-center justify-center gap-2 min-h-11 px-4 py-2 rounded-xl border bg-card text-foreground text-sm font-medium hover:bg-secondary;
+  }
+
+  .setting-label {
+    @apply text-sm font-medium;
+  }
+
+  .menu-content {
+    @apply bg-card border rounded-xl p-1.5 shadow-lg z-50 min-w-[220px];
+    animation: menu-enter 150ms ease-out;
+  }
+
+  .menu-item {
+    @apply min-h-11 flex items-center gap-3 px-3 rounded-lg text-sm cursor-default outline-none;
+  }
+
+  .menu-item[data-highlighted] {
+    @apply bg-secondary;
+  }
+
+  .dialog-overlay {
+    position: fixed;
+    inset: 0;
+    background: hsl(var(--shadow) / .4);
+    z-index: 60;
+    animation: menu-enter 150ms ease-out;
+  }
+
+  .dialog-content {
+    @apply fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 bg-card border rounded-2xl shadow-xl p-6 w-[calc(100%-32px)] max-w-[480px] z-[61] max-h-[85dvh] overflow-auto;
+  }
+}
+
+.reader-scroll {
+  height: calc(100dvh - 230px - var(--safe-top));
+  min-height: 320px;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+header.sticky {
+  padding-top: var(--safe-top);
+}
+
+.mobile-nav {
+  padding-bottom: max(8px, var(--safe-bottom));
+}
+
+.page-shell {
+  padding-top: calc(32px + var(--safe-top));
+  padding-bottom: calc(104px + var(--safe-bottom));
+}
+
+input[type=checkbox],
+input[type=range] {
+  accent-color: hsl(var(--primary));
+}
+
+input[type=checkbox] {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.epub-surface {
+  background: hsl(var(--card));
+}
+
+.pptx-host a,
+.pptx-host [class*="pagination"],
+.pptx-host [class*="next-button"],
+.pptx-host [class*="pre-button"] {
+  pointer-events: none;
+}
+
+.pptx-host > div {
+  max-width: none !important;
+}
+
+.textLayer mark[data-search] {
+  background: hsl(45 100% 60% / .55);
+  color: transparent;
+}
+
+@keyframes menu-enter {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (min-width: 640px) {
+  .page-shell {
+    padding-top: calc(48px + var(--safe-top));
+  }
+}
+
+@media (min-width: 1024px) {
+  .page-shell {
+    padding-bottom: 48px;
+  }
+}
+
+@media (max-width: 639px) {
+  .dialog-content {
+    padding: 24px;
+  }
+}
+
+/* Hide tracks, not scrolling: readers keep touch, wheel, keyboard and horizontal navigation. */
+
+* {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+*::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+html {
+  font-size: 15px;
+  scrollbar-gutter: auto;
+  overflow-x: hidden;
+  scroll-behavior: auto;
+}
+
+body {
+  min-width: 0;
+  overflow-x: hidden;
+}
+
+:root {
+  --safe-left: var(--safe-area-inset-left, env(safe-area-inset-left, 0px));
+  --safe-right: var(--safe-area-inset-right, env(safe-area-inset-right, 0px));
+  --reader-chrome-height: 200px;
+}
+
+input,
+select,
+textarea {
+  max-width: 100%;
+  font-size: 16px;
+  min-width: 0;
+}
+
+button,
+a {
+  overflow-wrap: anywhere;
+}
+
+button svg,
+a svg {
+  flex-shrink: 0;
+}
+
+.icon-button {
+  flex-shrink: 0;
+}
+
+.icon-button.is-active,
+.icon-button.is-active:hover {
+  color: hsl(var(--primary));
+  background: hsl(var(--brand-soft));
+}
+
+.page-shell {
+  padding-left: calc(20px + var(--safe-left));
+  padding-right: calc(20px + var(--safe-right));
+}
+
+.page-shell .grid > * {
+  min-width: 0;
+}
+
+.reader-toolbar {
+  padding-left: var(--safe-left);
+  padding-right: var(--safe-right);
+}
+
+.reader-scroll,
+.pdf-sidebar {
+  height: calc(var(--reader-viewport-height, 100dvh) - var(--reader-chrome-height) - var(--safe-bottom) - 16px);
+  min-height: 120px;
+  max-width: 100%;
+}
+
+.reader-scroll:focus-visible {
+  outline: 2px solid hsl(var(--primary));
+  outline-offset: -2px;
+}
+
+.desktop-sidebar {
+  padding-top: calc(32px + var(--safe-top));
+  padding-bottom: calc(32px + var(--safe-bottom));
+}
+
+.import-status {
+  top: calc(16px + var(--safe-top));
+}
+
+.mobile-nav {
+  padding-left: calc(8px + var(--safe-left));
+  padding-right: calc(8px + var(--safe-right));
+}
+
+.menu-content {
+  min-width: min(220px, calc(100vw - 32px));
+  max-width: calc(100vw - 32px);
+  max-height: var(--radix-dropdown-menu-content-available-height, 75dvh);
+  overflow-y: auto;
+}
+
+.menu-item {
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+.dialog-content {
+  width: min(480px, calc(100vw - 32px - var(--safe-left) - var(--safe-right)));
+  max-height: calc(100dvh - 32px - var(--safe-top) - var(--safe-bottom));
+}
+
+.dialog-content h2,
+.dialog-content p {
+  overflow-wrap: anywhere;
+}
+
+.setting-label {
+  min-width: 0;
+}
+
+#root {
+  min-height: 100dvh;
+  min-width: 0;
+}
+
+[data-reader-root] {
+  overflow-x: hidden;
+  font-size: 16px;
+}
+
+.menu-content {
+  overscroll-behavior: contain;
+}
+
+.mobile-nav a {
+  min-width: 0;
+  transition: transform 180ms, opacity 180ms;
+}
+
+.mobile-nav a:active {
+  transform: scale(.96);
+}
+
+@media (max-width: 639px) {
+  .surface {
+    overflow-wrap: anywhere;
+  }
+
+  .reading-prose table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  .startup-checks {
+    font-size: 12px;
+  }
+}
+
+@media (min-width: 640px) {
+  .page-shell {
+    padding-left: calc(32px + var(--safe-left));
+    padding-right: calc(32px + var(--safe-right));
+  }
+}
+
+@media (min-width: 1024px) {
+  .page-shell {
+    padding-left: calc(48px + var(--safe-left));
+    padding-right: calc(48px + var(--safe-right));
+  }
+}
+
+@media (max-width: 359px) {
+  .mobile-nav {
+    padding-left: 4px;
+    padding-right: 4px;
+  }
+
+  .mobile-nav a {
+    font-size: 10px;
+  }
+
+  .pdf-sidebar {
+    width: 112px;
+    padding: 8px;
+  }
+
+  .pdf-sidebar > div {
+    flex-wrap: wrap;
+  }
+}
+
+/* Persian typography and direction-aware navigation. */
+
+.route-stage {
+  min-width: 0;
+  min-height: 100dvh;
+}
+
+body,
+button,
+input,
+select,
+textarea,
+[data-sonner-toaster] {
+  font-family: 'Vazirmatn Variable', Tahoma, sans-serif;
+}
+
+[dir=rtl] .tracking-tight,
+[dir=rtl] .tracking-widest,
+[dir=rtl] .tracking-\[\.16em\] {
+  letter-spacing: 0;
+}
+
+[dir=rtl] .direction-icon {
+  transform: scaleX(-1);
+}
+
+.menu-content,
+.dialog-content {
+  text-align: start;
+  direction: rtl;
+}
+
+.menu-item,
+.secondary-button,
+.primary-button,
+.setting-label {
+  font-size: 15px;
+}
+
+.mobile-nav a {
+  font-size: 12px;
+}
+
+.startup-checks,
+.startup-privacy {
+  font-size: 14px;
+}
+
+.reader-document {
+  direction: auto;
+  unicode-bidi: plaintext;
+}
+
+.code-document {
+  direction: ltr;
+  text-align: left;
+  unicode-bidi: plaintext;
+}
+
+.sheet-document {
+  direction: ltr;
+}
+
+.reading-prose {
+  font-family: 'Vazirmatn Variable', Tahoma, sans-serif;
+}
+
+/* Paper metaphor: a layered document stack, restrained blue seal, and real preparation progress. */
+
+.startup-screen {
+  position: relative;
+  isolation: isolate;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  background: hsl(var(--background));
+  padding: calc(32px + var(--safe-top)) calc(24px + var(--safe-right)) calc(32px + var(--safe-bottom)) calc(24px + var(--safe-left));
+  overflow: hidden;
+}
+
+.startup-screen::before,
+.startup-screen::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  border: 1px solid hsl(var(--border));
+  border-radius: 48px;
+  width: min(640px, 90vw);
+  height: 60%;
+  transform: rotate(-18deg);
+  opacity: .5;
+  pointer-events: none;
+}
+
+.startup-screen::before {
+  left: -25%;
+  top: -25%;
+}
+
+.startup-screen::after {
+  right: -25%;
+  bottom: -25%;
+  transform: rotate(18deg);
+}
+
+.startup-shell {
+  width: 100%;
+  max-width: 400px;
+  text-align: center;
+  animation: startup-enter 280ms ease-out both;
+}
+
+.startup-art {
+  width: 208px;
+  height: 184px;
+  position: relative;
+  margin: 0 auto 32px;
+}
+
+.startup-paper {
+  position: absolute;
+  width: 136px;
+  height: 160px;
+  border: 1px solid hsl(var(--border));
+  border-radius: 16px;
+  box-shadow: 0 8px 24px hsl(var(--shadow) / .06);
+}
+
+.startup-paper-back {
+  top: 8px;
+  left: 24px;
+  transform: rotate(-12deg);
+  background: hsl(var(--brand-soft));
+  animation: startup-back 280ms ease-out both;
+}
+
+.startup-paper-front {
+  top: 0;
+  left: 48px;
+  transform: rotate(8deg);
+  background: hsl(var(--card));
+  padding: 24px;
+  animation: startup-front 280ms 80ms ease-out both;
+}
+
+.startup-paper-front span {
+  display: block;
+  height: 4px;
+  background: hsl(var(--border));
+  border-radius: 4px;
+  margin-bottom: 12px;
+  transform-origin: right;
+  animation: startup-line 240ms ease-out both;
+}
+
+.startup-paper-front span:nth-child(1) {
+  width: 48px;
+  animation-delay: 200ms;
+  background: hsl(var(--primary) / .35);
+}
+
+.startup-paper-front span:nth-child(2) {
+  width: 76px;
+  animation-delay: 280ms;
+}
+
+.startup-paper-front span:nth-child(3) {
+  width: 60px;
+  animation-delay: 360ms;
+}
+
+.startup-icon {
+  position: absolute;
+  width: 96px;
+  height: 96px;
+  left: 56px;
+  bottom: 8px;
+  overflow: hidden;
+  border-radius: 24px;
+  border: 4px solid hsl(var(--card));
+  box-shadow: 0 12px 24px hsl(var(--primary) / .18);
+  animation: startup-icon 280ms 120ms ease-out both;
+}
+
+.startup-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.startup-seal {
+  position: absolute;
+  right: 16px;
+  bottom: 0;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 1px solid hsl(var(--border));
+  border-radius: 14px;
+  background: hsl(var(--card));
+  color: hsl(var(--primary));
+  box-shadow: 0 4px 12px hsl(var(--shadow) / .05);
+  animation: startup-icon 260ms 300ms ease-out both;
+}
+
+.startup-eyebrow {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: hsl(var(--muted-foreground));
+  margin-bottom: 12px;
+}
+
+.startup-title {
+  font-size: 36px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.startup-feedback {
+  margin-top: 40px;
+  text-align: center;
+}
+
+.startup-track {
+  height: 4px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: hsl(var(--border));
+}
+
+.startup-track > span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: hsl(var(--primary));
+  transform-origin: right;
+  transition: transform 240ms ease-out;
+}
+
+.startup-checks {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+  color: hsl(var(--muted-foreground));
+  font-size: 11px;
+}
+
+.startup-checks > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.startup-checks svg {
+  color: hsl(var(--primary));
+}
+
+.startup-privacy {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 48px;
+  color: hsl(var(--muted-foreground));
+  font-size: 12px;
+}
+
+.startup-compact {
+  min-height: 65dvh;
+}
+
+.startup-compact .startup-art {
+  transform: scale(.8);
+  margin-bottom: 8px;
+}
+
+@keyframes startup-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes startup-back {
+  from {
+    opacity: 0;
+    transform: translateY(12px) rotate(-4deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotate(-12deg);
+  }
+}
+
+@keyframes startup-front {
+  from {
+    opacity: 0;
+    transform: translateY(12px) rotate(0);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotate(8deg);
+  }
+}
+
+@keyframes startup-icon {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(.92);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes startup-line {
+  from {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  to {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+@media (max-height: 600px) {
+  .startup-art {
+    transform: scale(.7);
+    height: 136px;
+    margin-bottom: 16px;
+  }
+
+  .startup-feedback {
+    margin-top: 24px;
+  }
+
+  .startup-privacy {
+    margin-top: 24px;
+  }
+
+  .startup-title {
+    font-size: 30px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Preserve comfortable Android touch targets despite the more compact sizing. */
+
+.icon-button {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.primary-button {
+  min-height: 48px;
+}
+
+.secondary-button,
+.menu-item {
+  min-height: 44px;
+}
+
+.mobile-nav a {
+  min-height: 56px;
+}
+
+
+/* PDF annotation workspace */
+.pdf-annotation-toolbar {
+  position: relative;
+  z-index: 8;
+  min-width: 0;
+}
+.pdf-annotation-toolbar .icon-button:disabled {
+  opacity: .35;
+  cursor: not-allowed;
+}
+.pdf-annotation-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: block;
+  overflow: visible;
+  max-width: none;
+}
+@media (max-width: 640px) {
+  .pdf-annotation-toolbar { padding-inline: max(8px, var(--safe-left)) max(8px, var(--safe-right)); }
+  .pdf-annotation-toolbar .caption { font-size: 11px; }
+}
+
+
+/* =========================================
+   OMNI — COMPACT READER WORKSPACE
+========================================= */
+
+.reader-compact-icon {
+  display: inline-flex;
+  width: 34px;
+  height: 34px;
+  min-width: 34px;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  color: hsl(var(--muted-foreground));
+  transition:
+    background-color 140ms ease,
+    color 140ms ease;
+}
+
+.reader-compact-icon:hover:not(:disabled) {
+  color: hsl(var(--foreground));
+  background: hsl(var(--secondary));
+}
+
+.reader-compact-icon.is-active {
+  color: hsl(var(--primary));
+  background: hsl(var(--brand-soft));
+}
+
+/* Compact More menus */
+
+.reader-more-menu {
+  position: absolute;
+  top: calc(100% + 7px);
+  right: 0;
+  z-index: 90;
+
+  min-width: 205px;
+  max-width: calc(100vw - 20px);
+
+  padding: 6px;
+
+  border: 1px solid hsl(var(--border));
+  border-radius: 14px;
+
+  background: hsl(var(--card));
+  color: hsl(var(--foreground));
+
+  box-shadow: 0 14px 40px hsl(var(--shadow) / .18);
+}
+
+.reader-more-item {
+  display: flex;
+  width: 100%;
+  min-height: 38px;
+
+  align-items: center;
+  gap: 10px;
+
+  border-radius: 9px;
+  padding: 7px 10px;
+
+  text-align: start;
+  font-size: 12px;
+  white-space: normal;
+}
+
+.reader-more-item:hover:not(:disabled) {
+  background: hsl(var(--secondary));
+}
+
+/* Integrate annotation controls into the PDF control row */
+
+.pdf-controls .pdf-annotation-toolbar {
+  min-height: 0;
+  border: 0;
+  padding: 0;
+
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+/* Reader layout */
+
+[data-reader-root] {
+  min-height: 100dvh;
+  min-width: 0;
+}
+
+.reader-toolbar {
+  padding-top: var(--safe-top);
+}
+
+/* Small-screen refinements */
+
+@media (max-width: 420px) {
+  .reader-compact-icon {
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+  }
+
+  .pdf-controls {
+    padding-inline: 3px;
+  }
+}
+/* =========================================
+   OMNI READER — RESPONSIVE CONTROL REPAIR
+   Overrides the earlier compact-toolbar rules.
+========================================= */
+
+.reader-top-more-menu {
+  position: fixed !important;
+  top: calc(var(--safe-top, 0px) + 56px) !important;
+  left: max(8px, var(--safe-left, 0px)) !important;
+  right: auto !important;
+  width: min(250px, calc(100vw - 16px));
+  max-width: calc(100vw - 16px);
+  max-height: calc(100dvh - var(--safe-top, 0px) - 72px);
+  overflow-y: auto;
+  z-index: 100;
+  box-sizing: border-box;
+}
+
+.pdf-controls {
+  min-height: 48px;
+  box-sizing: border-box;
+  overflow: visible;
+}
+
+.pdf-control-button {
+  width: 32px;
+  min-width: 32px;
+  height: 34px;
+}
+
+.pdf-control-divider {
+  display: block;
+  width: 1px;
+  height: 22px;
+  flex: 0 0 1px;
+  background: hsl(var(--border));
+}
+
+.pdf-page-navigation,
+.pdf-zoom-group {
+  display: inline-flex;
+  min-width: 0;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+}
+
+.pdf-page-input {
+  width: 42px;
+  min-width: 42px;
+  height: 32px;
+  min-height: 32px;
+  padding: 0 3px;
+  text-align: center;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.pdf-page-total {
+  min-width: 34px;
+  white-space: nowrap;
+  text-align: center;
+  color: hsl(var(--muted-foreground));
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.pdf-zoom-value {
+  min-width: 35px;
+  white-space: nowrap;
+  text-align: center;
+  color: hsl(var(--foreground));
+  font-size: 11px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.pdf-control-spacer {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.pdf-annotation-control {
+  min-width: 0;
+  flex: 0 0 auto;
+}
+
+.pdf-more-menu {
+  position: fixed !important;
+  top: calc(var(--safe-top, 0px) + 104px) !important;
+  right: max(8px, var(--safe-right, 0px)) !important;
+  left: auto !important;
+  width: min(250px, calc(100vw - 16px));
+  max-width: calc(100vw - 16px);
+  max-height: calc(100dvh - var(--safe-top, 0px) - 120px);
+  overflow-y: auto;
+  z-index: 101;
+  box-sizing: border-box;
+}
+
+.pdf-menu-dismiss {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: transparent;
+}
+
+.pdf-more-menu {
+  z-index: 101;
+}
+
+.pdf-menu-heading {
+  padding: 9px 10px 7px;
+  color: hsl(var(--foreground));
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.pdf-menu-label {
+  display: block;
+  padding: 8px 10px 5px;
+  color: hsl(var(--muted-foreground));
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.pdf-menu-select {
+  display: block;
+  width: calc(100% - 16px);
+  height: 38px;
+  min-height: 38px;
+  margin: 0 8px 5px;
+  padding: 0 9px;
+  font-size: 12px;
+}
+
+/* The annotation toolbar is deliberately a compact inline control only. */
+.pdf-annotation-toolbar {
+  position: relative;
+  min-width: 0;
+  width: auto;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+.pdf-annotation-actions {
+  display: inline-flex;
+  min-width: 0;
+  align-items: center;
+  gap: 2px;
+  white-space: nowrap;
+}
+
+.pdf-tools-trigger {
+  display: inline-flex;
+  height: 34px;
+  min-width: 36px;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px solid hsl(var(--border));
+  border-radius: 10px;
+  padding: 0 8px;
+  background: hsl(var(--background));
+  color: hsl(var(--foreground));
+  font-size: 12px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.pdf-tools-trigger.is-open {
+  border-color: hsl(var(--primary));
+  background: hsl(var(--primary) / .1);
+  color: hsl(var(--primary));
+}
+
+.pdf-tools-active-dot {
+  width: 7px;
+  height: 7px;
+  flex: 0 0 7px;
+  border-radius: 999px;
+}
+
+.pdf-annotation-undo {
+  display: inline-grid;
+  width: 30px;
+  height: 32px;
+  flex: 0 0 30px;
+  place-items: center;
+  border-radius: 8px;
+  color: hsl(var(--muted-foreground));
+}
+
+.pdf-annotation-undo:hover:not(:disabled) {
+  background: hsl(var(--secondary));
+  color: hsl(var(--foreground));
+}
+
+.pdf-annotation-undo:disabled {
+  cursor: not-allowed;
+  opacity: .35;
+}
+
+.pdf-annotation-save {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding-inline: 3px;
+  color: hsl(var(--muted-foreground));
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.pdf-annotation-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 109;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: hsl(var(--shadow) / .12);
+}
+
+.pdf-annotation-menu {
+  position: fixed;
+  top: calc(var(--safe-top, 0px) + 104px);
+  right: max(8px, var(--safe-right, 0px));
+  z-index: 110;
+  display: flex;
+  width: min(430px, calc(100vw - 16px));
+  max-width: calc(100vw - 16px);
+  max-height: calc(100dvh - var(--safe-top, 0px) - 120px);
+  flex-direction: column;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 1px solid hsl(var(--border));
+  border-radius: 18px;
+  padding: 14px;
+  background: hsl(var(--popover));
+  color: hsl(var(--popover-foreground));
+  box-shadow: 0 18px 55px -16px hsl(var(--shadow) / .4);
+  box-sizing: border-box;
+}
+
+.pdf-annotation-menu-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid hsl(var(--border));
+}
+
+.pdf-annotation-close {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  place-items: center;
+  border-radius: 9px;
+  color: hsl(var(--muted-foreground));
+}
+
+.pdf-annotation-close:hover {
+  background: hsl(var(--secondary));
+}
+
+.pdf-annotation-tool-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  padding-block: 13px;
+}
+
+.pdf-annotation-tool-card {
+  display: flex;
+  min-width: 0;
+  min-height: 68px;
+  align-items: center;
+  gap: 9px;
+  border: 1px solid hsl(var(--border));
+  border-radius: 12px;
+  padding: 9px;
+  background: hsl(var(--background));
+  text-align: right;
+}
+
+.pdf-annotation-tool-card.selected {
+  border-color: hsl(var(--primary));
+  background: hsl(var(--primary) / .09);
+  box-shadow: inset 0 0 0 1px hsl(var(--primary) / .12);
+}
+
+.pdf-annotation-tool-icon {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  place-items: center;
+  border-radius: 10px;
+  background: hsl(var(--muted));
+  color: hsl(var(--foreground));
+}
+
+.pdf-annotation-tool-card.selected .pdf-annotation-tool-icon {
+  background: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+}
+
+.pdf-annotation-section {
+  border-top: 1px solid hsl(var(--border));
+  padding-block: 13px;
+}
+
+.pdf-annotation-color {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
+  place-items: center;
+  border: 2px solid hsl(var(--border));
+  border-radius: 999px;
+}
+
+.pdf-annotation-color.selected {
+  outline: 2px solid hsl(var(--primary) / .35);
+  outline-offset: 2px;
+  border-color: hsl(var(--background));
+}
+
+.pdf-annotation-tip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border-radius: 12px;
+  padding: 9px 10px;
+  background: hsl(var(--muted) / .65);
+}
+
+.pdf-annotation-menu-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 12px;
+  border-top: 1px solid hsl(var(--border));
+  padding-top: 12px;
+}
+
+@media (min-width: 540px) {
+  .pdf-annotation-tool-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 390px) {
+  .pdf-controls {
+    gap: 2px;
+    padding-inline: 4px;
+  }
+  .pdf-control-button {
+    width: 29px;
+    min-width: 29px;
+    height: 32px;
+  }
+  .pdf-page-input {
+    width: 35px;
+    min-width: 35px;
+  }
+  .pdf-page-total {
+    min-width: 28px;
+    font-size: 10px;
+  }
+  .pdf-zoom-step,
+  .pdf-zoom-divider {
+    display: none;
+  }
+  .pdf-zoom-value {
+    min-width: 34px;
+    font-size: 10px;
+  }
+  .pdf-tools-trigger {
+    width: 34px;
+    min-width: 34px;
+    padding: 0;
+  }
+  .pdf-tools-trigger > span,
+  .pdf-tools-trigger > svg:last-child {
+    display: none;
+  }
+  .pdf-annotation-undo {
+    width: 26px;
+    flex-basis: 26px;
+  }
+  .pdf-annotation-save {
+    display: none;
+  }
+  .pdf-annotation-menu {
+    right: 8px;
+    top: calc(var(--safe-top, 0px) + 104px);
+    width: calc(100vw - 16px);
+    max-height: calc(100dvh - var(--safe-top, 0px) - 116px);
+    padding: 12px;
+  }
+  .pdf-annotation-tool-card {
+    min-height: 64px;
+    padding: 8px;
+    gap: 7px;
+  }
+  .pdf-annotation-tool-icon {
+    width: 32px;
+    height: 32px;
+    flex-basis: 32px;
+  }
+}
+
+@media (max-width: 340px) {
+  .pdf-annotation-tool-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+
+/* Top-left reader menu: compact, touch-friendly zoom controls. */
+.reader-zoom-menu-row {
+  min-height: 44px;
+  gap: 7px;
+  cursor: default;
+}
+.reader-zoom-menu-step {
+  display: inline-grid;
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
+  place-items: center;
+  border: 1px solid hsl(var(--border));
+  border-radius: 9px;
+  background: hsl(var(--background));
+  color: hsl(var(--foreground));
+}
+.reader-zoom-menu-step:disabled {
+  opacity: .38;
+  cursor: not-allowed;
+}
+.reader-zoom-menu-step:not(:disabled):active {
+  background: hsl(var(--primary) / .12);
+  border-color: hsl(var(--primary) / .45);
+}
+/* The PDF annotation panel is now launched from the main top-left menu. */
+.pdf-annotation-toolbar {
+  width: 0;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.pdf-annotation-menu-header {
+  flex-wrap: wrap;
+}
+
+
+/* Keep the annotation panel fully opaque in both light and dark themes.
+   --popover is not defined in this project's theme tokens, so use --card. */
+.pdf-annotation-menu {
+  background-color: hsl(var(--card)) !important;
+  color: hsl(var(--foreground));
+  opacity: 1;
+  isolation: isolate;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.pdf-annotation-menu .pdf-annotation-tool-card,
+.pdf-annotation-menu input {
+  opacity: 1;
+}
+
+
+/* Universal editing layer: mounted at the reader level for every supported format. */
+.reader-export-button {
+  display: inline-flex;
+  min-height: 36px;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  flex: 0 0 auto;
+  border: 1px solid hsl(var(--primary) / .34);
+  border-radius: 11px;
+  padding: 0 11px;
+  background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary) / .82));
+  color: hsl(var(--primary-foreground));
+  box-shadow: 0 4px 14px hsl(var(--primary) / .2);
+  font-size: 11px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.reader-export-button:active { transform: translateY(1px) scale(.98); }
+.reader-export-button svg { flex: 0 0 auto; }
+
+.omni-edit-overlay {
+  position: fixed;
+  z-index: 35;
+  top: var(--reader-chrome-height, 56px);
+  right: 0;
+  bottom: 0;
+  left: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.omni-edit-overlay.is-active { pointer-events: auto; }
+.omni-edit-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  touch-action: none;
+}
+.omni-edit-dismiss {
+  position: fixed;
+  z-index: 69;
+  inset: 0;
+  border: 0;
+  background: hsl(225 20% 5% / .38);
+  touch-action: manipulation;
+}
+.omni-edit-panel {
+  position: fixed;
+  z-index: 70;
+  right: max(10px, env(safe-area-inset-right));
+  bottom: max(10px, env(safe-area-inset-bottom));
+  width: min(460px, calc(100vw - 20px));
+  max-height: min(72dvh, 680px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid hsl(var(--border));
+  border-radius: 20px;
+  background: hsl(var(--card));
+  color: hsl(var(--foreground));
+  box-shadow: 0 22px 70px hsl(225 25% 4% / .35);
+  isolation: isolate;
+}
+.omni-edit-panel button { touch-action: manipulation; }
+@media (max-width: 420px) {
+  .reader-export-button { min-height: 34px; gap: 5px; padding: 0 8px; font-size: 10px; }
+  .reader-export-button svg { width: 15px; height: 15px; }
+  .omni-edit-panel { right: 8px; bottom: max(8px, env(safe-area-inset-bottom)); width: calc(100vw - 16px); max-height: 76dvh; border-radius: 17px; }
+}
+@media (max-width: 360px) {
+  .reader-export-button span { display: none; }
+  .reader-export-button { width: 35px; padding: 0; }
+}
+
+
+/* PDF universal editing surface is portaled into the active .pdf-paper element. */
+.omni-pdf-edit-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  touch-action: none;
+}

@@ -1,0 +1,16 @@
+import { useState,useEffect,useRef } from 'react';
+import { marked } from 'marked';
+import { toast } from 'sonner';
+import type { ReaderProps } from '@/types/document';
+import { sanitizeHtml } from '@/services/sanitize';
+import { highlightContent } from '@/services/highlight';
+import { useScrollPosition } from '@/hooks/useScrollPosition';
+import JsonTree from '@/readers/text/JsonTree';
+export default function TextReader({blob,document:record,zoom,query,location,onLocation,onText,onError}:ReaderProps){
+ const [text,setText]=useState(''),[html,setHtml]=useState(''),[ready,setReady]=useState(false),[tree,setTree]=useState(false),[json,setJson]=useState<unknown>(null),[matches,setMatches]=useState<HTMLElement[]>([]),[current,setCurrent]=useState(0),root=useRef<HTMLDivElement>(null),scroll=useRef<HTMLDivElement>(null);
+ useEffect(()=>{let active=true;void blob.slice(0,2*1024*1024).text().then(async value=>{if(!active)return;setText(value);onText(value.slice(0,500000));if(['md','html','htm'].includes(record.extension))setHtml(sanitizeHtml(record.extension==='md'?await marked.parse(value):value));if(record.extension==='json'){const result=await Promise.resolve().then(()=>JSON.parse(value) as unknown).catch(()=>{toast.info('ساختار JSON نامعتبر است. متن اصلی نمایش داده می‌شود.');return null;});setJson(result);}if(active)setReady(true);}).catch(error=>onError(String(error)));return()=>{active=false;};},[blob,record.extension,onText,onError]);
+ useScrollPosition(scroll,ready,location,onLocation);
+ useEffect(()=>{if(!root.current||!ready)return;const found=highlightContent(root.current,query);setMatches(found);setCurrent(0);if(query)found[0]?.scrollIntoView({block:'center'});},[query,ready,html,tree]);
+ if(!ready)return <p className="p-8 text-muted-foreground" role="status">در حال خواندن متن دستگاه…</p>;
+ return <div><div data-reader-chrome className="flex items-center flex-wrap gap-3 px-5 py-3 text-sm border-b bg-card">{record.extension==='json'&&json!==null&&<button className="secondary-button" onClick={()=>setTree(!tree)}>{tree?'نمایش متن اصلی':'نمای درختی'}</button>}<button className="secondary-button" onClick={()=>void navigator.clipboard.writeText(text).then(()=>toast.success('متن کپی شد')).catch(()=>toast.error('حافظهٔ موقت در دسترس نیست. برای کپی، متن را انتخاب کنید.'))}>کپی متن</button>{query&&<><span className="caption">{matches.length.toLocaleString('fa-IR')} نتیجه</span><button className="secondary-button" disabled={!matches.length} onClick={()=>{const next=(current+1)%matches.length;setCurrent(next);matches[next]?.scrollIntoView({block:'center'});}}>نتیجهٔ بعدی</button></>}</div>{blob.size>2*1024*1024&&<p className="caption px-5 py-3">برای مطالعهٔ روان، فقط ۲ مگابایت اول متن نمایش داده می‌شود. برای خواندن کامل، فایل اصلی را ذخیره یا با برنامهٔ دیگری به اشتراک بگذارید.</p>}<div ref={scroll} className="reader-scroll"><div ref={root} dir="auto" className="reading-prose max-w-[960px] mx-auto p-6 sm:p-10" style={{fontSize:16*zoom}}>{tree?<JsonTree value={json}/>:html?<div dangerouslySetInnerHTML={{__html:html}}/>:<pre dir={['json','xml'].includes(record.extension)?'ltr':'auto'} className={['json','xml'].includes(record.extension)?'code-document font-mono whitespace-pre-wrap break-words':'reader-document whitespace-pre-wrap break-words'}>{text}</pre>}</div></div></div>;
+}

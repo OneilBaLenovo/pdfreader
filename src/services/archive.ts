@@ -1,0 +1,2 @@
+import JSZip from 'jszip';
+export async function checkArchive(blob:Blob){const zip=await JSZip.loadAsync(await blob.arrayBuffer());const entries=Object.values(zip.files);if(entries.length>5000)throw new Error('تعداد فایل‌های آرشیو از محدودیت سندخوان بیشتر است.');let size=0;for(const entry of entries){const data=(entry as unknown as {_data?:{uncompressedSize?:number}})._data;size+=data?.uncompressedSize||0;if(size>150*1024*1024)throw new Error('حجم سند بازشده از محدودیت ۱۵۰ مگابایت بیشتر است.');}return zip;}
