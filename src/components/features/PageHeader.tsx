@@ -1,0 +1,4 @@
+import { Link } from 'react-router-dom';
+import { Settings } from 'lucide-react';
+interface Props { title:string; subtitle:string; home?:boolean; }
+export default function PageHeader({title,subtitle,home}:Props){return <header className={`flex justify-between gap-4 items-center ${home?'mb-3':'mb-7'}`}><div>{home&&<p className="text-xs font-semibold uppercase tracking-[.16em] text-primary mb-1 lg:hidden">Docura</p>}<h1 className={home?'text-[22px] sm:text-[26px] font-bold':'text-[28px] sm:text-[32px] font-bold'}>{title}</h1><p className={home?'text-muted-foreground mt-0.5 text-xs sm:text-sm':'text-muted-foreground mt-1 text-sm sm:text-base'}>{subtitle}</p></div>{home&&<Link aria-label="باز کردن تنظیمات" to="/settings" className="surface w-11 h-11 flex items-center justify-center rounded-full hover:bg-secondary"><Settings size={18}/></Link>}</header>;}

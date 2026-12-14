@@ -1,0 +1,3 @@
+import { Minus,Plus } from 'lucide-react';
+interface Props { zoom:number; setZoom:(zoom:number)=>void; }
+export default function ReaderZoomControls({zoom,setZoom}:Props){return <div className="flex items-center gap-1"><button className="icon-button" aria-label="کوچک‌نمایی" disabled={zoom<=.25} onClick={()=>setZoom(Math.max(.25,zoom-.25))}><Minus size={18}/></button><span className="text-sm tabular-nums min-w-12 text-center">{Math.round(zoom*100).toLocaleString('fa-IR')}٪</span><button className="icon-button" aria-label="بزرگ‌نمایی" disabled={zoom>=4} onClick={()=>setZoom(Math.min(4,zoom+.25))}><Plus size={18}/></button><button className="secondary-button text-sm border-0" onClick={()=>setZoom(1)}>بازنشانی</button></div>;}

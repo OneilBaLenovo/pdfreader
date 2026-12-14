@@ -1,0 +1,2 @@
+interface Props { text:string; query:string; }
+export default function HighlightText({text,query}:Props){if(!query)return <>{text}</>;const index=text.toLocaleLowerCase().indexOf(query.toLocaleLowerCase());if(index<0)return <>{text}</>;return <>{text.slice(0,index)}<mark className="bg-brand-soft text-primary rounded px-0.5">{text.slice(index,index+query.length)}</mark>{text.slice(index+query.length)}</>;}

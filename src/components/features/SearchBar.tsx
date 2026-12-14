@@ -1,0 +1,5 @@
+import { Search,ArrowRight } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
+import { useForm } from 'react-hook-form';
+import { useLibrary } from '@/hooks/useLibrary';
+export default function SearchBar(){const navigate=useNavigate(),{settings,saveSettings}=useLibrary(),{register,handleSubmit}=useForm<{query:string}>();return <form className="surface flex items-center px-3 gap-2.5 h-12 mb-3" onSubmit={handleSubmit(({query})=>{const value=query.trim();if(value){void saveSettings({searches:[value,...settings.searches.filter(q=>q!==value)].slice(0,8)});navigate(`/library?q=${encodeURIComponent(value)}`);}})}><Search className="text-muted-foreground" size={19}/><label htmlFor="home-search" className="sr-only">جست‌وجو در کتابخانه</label><input id="home-search" className="flex-1 min-w-0 bg-transparent outline-none border-0 text-base" placeholder="جست‌وجوی فایل‌ها و متن سندها" {...register('query')}/><button className="icon-button" aria-label="جست‌وجو"><ArrowRight size={19} className="direction-icon"/></button></form>;}
