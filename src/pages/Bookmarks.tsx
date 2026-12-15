@@ -107,50 +107,6 @@ export default function Bookmarks() {
 
   return (
     <div className="page-shell space-y-6 pb-8 sm:space-y-8">
-      {/* A new editorial masthead instead of the previous promotional hero. */}
-      <header className="relative overflow-hidden rounded-[28px] bg-[#171B2A] px-5 py-6 text-white shadow-[0_22px_60px_-28px_rgba(15,23,42,.65)] sm:rounded-[34px] sm:px-9 sm:py-9">
-        <div className="pointer-events-none absolute -left-20 -top-24 h-72 w-72 rounded-full bg-[#B7A0FF]/15 blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-28 right-1/4 h-64 w-64 rounded-full bg-[#E5B86B]/10 blur-3xl" />
-        <div className="relative flex flex-col gap-8">
-          <div className="flex items-center justify-between gap-4">
-            <div className="flex items-center gap-2 text-[11px] font-bold tracking-[.2em] text-white/55">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#D8C6FF]" />
-              DOCURA / READING ARCHIVE
-            </div>
-            <div className="flex items-center gap-2 rounded-full border border-white/10 bg-white/[.06] px-3 py-1.5 text-[11px] font-semibold text-white/75">
-              <Bookmark size={13} />
-              آرشیو شخصی
-            </div>
-          </div>
-
-          <div className="grid gap-7 md:grid-cols-[1fr_auto] md:items-end">
-            <div className="max-w-2xl">
-              <p className="mb-3 text-xs font-semibold text-[#D8C6FF]">کتابخانهٔ لحظه‌های مهم</p>
-              <h1 className="text-[34px] font-black leading-[1.2] tracking-tight sm:text-[48px]">
-                نشانک‌ها<span className="text-[#D8C6FF]">.</span>
-              </h1>
-              <p className="mt-4 max-w-xl text-sm leading-7 text-white/60 sm:text-[15px]">
-                هر نقطه‌ای که ارزش برگشتن دارد، اینجا منتظر شماست. بدون گم‌کردن صفحه، بدون جست‌وجوی دوباره.
-              </p>
-            </div>
-
-            <div className="flex items-end gap-3 md:pb-1">
-              <div className="min-w-[118px] border-r border-white/15 pr-4">
-                <p className="text-[11px] font-medium text-white/45">نشانک‌های ذخیره‌شده</p>
-                <p className="mt-1 text-4xl font-black tabular-nums tracking-tight">{persianNumber(bookmarks.length)}</p>
-              </div>
-              <div className="mb-1 flex h-11 w-11 items-center justify-center rounded-2xl border border-white/10 bg-white/[.07] text-[#D8C6FF]">
-                <Bookmark size={21} strokeWidth={1.7} />
-              </div>
-            </div>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-white/10 pt-4 text-[11px] text-white/45">
-            <span className="inline-flex items-center gap-2"><Check size={13} className="text-emerald-300" /> ذخیره‌شده روی همین دستگاه</span>
-            <span className="inline-flex items-center gap-2"><BookOpen size={13} /> بازگشت مستقیم به محل مطالعه</span>
-          </div>
-        </div>
-      </header>
 
       {bookmarks.length === 0 ? (
         <section className="relative flex min-h-[360px] flex-col items-center justify-center overflow-hidden rounded-[30px] border border-dashed border-border bg-card px-6 py-14 text-center">
